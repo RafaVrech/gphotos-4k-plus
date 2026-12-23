@@ -444,10 +444,19 @@
 
       const nav = document.querySelector('nav, [role="navigation"], .YisXre');
       const navRect = nav ? nav.getBoundingClientRect() : null;
-      const left =
-        navRect && navRect.width > 80 && navRect.right < window.innerWidth * 0.4
-          ? Math.round(navRect.right)
-          : 0;
+      const navCs = nav ? getComputedStyle(nav) : null;
+      const navVisible = Boolean(
+        !location.pathname.startsWith('/search/') &&
+        nav &&
+        navRect &&
+        navCs &&
+        navCs.visibility !== 'hidden' &&
+        navCs.display !== 'none' &&
+        navCs.opacity !== '0' &&
+        navRect.width > 80 &&
+        navRect.right < window.innerWidth * 0.4
+      );
+      const left = navVisible ? Math.round(navRect.right) : 0;
 
       overlay.style.top = `${top}px`;
       overlay.style.left = `${left}px`;
@@ -714,7 +723,7 @@
       const is4K = Math.max(item.width || 0, item.height || 0) >= 3600 || Math.min(item.width || 0, item.height || 0) >= 2000;
 
       const badges = [];
-      if (is4K) badges.push(el('span', { class: 'gp4k-pr-badge gp4k-pr-badge-4k', text: '4K' }));
+      if (item.isVideo && is4K) badges.push(el('span', { class: 'gp4k-pr-badge gp4k-pr-badge-4k', text: '4K' }));
       if (item.isVideo) {
         const dur = item.durationMs > 0 ? Proto.formatDuration(item.durationMs / 1000) : 'Video';
         badges.push(el('span', { class: 'gp4k-pr-badge', text: dur }));
