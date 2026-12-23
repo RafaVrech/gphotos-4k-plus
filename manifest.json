@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "Google Photos 4K+ & Power Filters",
+  "version": "1.0.0",
+  "description": "Stream original bit-for-bit 4K videos in Google Photos web, view full-res photos, and unlock multi-filter protobuf search & hidden views.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Google Photos 4K+ & Power Filters",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": [
+    "storage",
+    "declarativeNetRequest",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://photos.google.com/*",
+    "https://photos.fife.usercontent.google.com/*",
+    "https://video-downloads.googleusercontent.com/*",
+    "https://lh3.googleusercontent.com/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "gp4k_cors_rules",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://photos.google.com/*"],
+      "js": ["page-bridge.js"],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://photos.google.com/*"],
+      "js": ["protobuf.js", "mse-hdr.js", "content.js"],
+      "css": ["styles.css"],
+      "world": "ISOLATED",
+      "run_at": "document_idle"
+    }
+  ]
+}

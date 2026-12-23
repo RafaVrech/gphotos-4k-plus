@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "responseHeaders": [
+        {
+          "header": "access-control-allow-origin",
+          "operation": "set",
+          "value": "https://photos.google.com"
+        },
+        {
+          "header": "access-control-allow-credentials",
+          "operation": "set",
+          "value": "true"
+        },
+        {
+          "header": "access-control-expose-headers",
+          "operation": "set",
+          "value": "Content-Length, Content-Type, Content-Disposition"
+        }
+      ]
+    },
+    "condition": {
+      "initiatorDomains": ["photos.google.com"],
+      "requestDomains": [
+        "video-downloads.googleusercontent.com",
+        "photos.fife.usercontent.google.com"
+      ],
+      "resourceTypes": ["xmlhttprequest", "media", "other"]
+    }
+  }
+]

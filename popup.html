@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Google Photos 4K+</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111319;
+      --card: #1a1d26;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #eef1f7;
+      --muted: #9aa3b5;
+      --accent: #8ab4f8;
+      --green: #81c995;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 340px;
+      padding: 14px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Google Sans", Roboto, system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .header img {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+    }
+    .title {
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.2;
+    }
+    .subtitle {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .card-title {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 0;
+    }
+    .row label {
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .row input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+    .row input[type="number"] {
+      width: 78px;
+      padding: 4px 7px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0e1015;
+      color: var(--text);
+      font-size: 12px;
+      text-align: right;
+    }
+    .grid-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .jump-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .jump-btn:hover {
+      background: rgba(138, 180, 248, 0.18);
+      border-color: var(--accent);
+    }
+    .jump-btn.featured {
+      border-color: rgba(129, 201, 149, 0.45);
+      color: var(--green);
+    }
+    .status {
+      font-size: 11px;
+      color: var(--green);
+      text-align: center;
+      min-height: 15px;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img src="icons/icon48.png" alt="4K+ icon">
+    <div>
+      <div class="title">Google Photos 4K+ &amp; Filters</div>
+      <div class="subtitle">Original streaming &amp; protobuf search</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Playback &amp; UI Settings</div>
+    <div class="row">
+      <label for="useUnifiedPlayer">Default Pro Player (instant 1080p + auto 4K)</label>
+      <input type="checkbox" id="useUnifiedPlayer">
+    </div>
+    <div class="row">
+      <label for="autoUpgrade4K">Auto-stream 4K+ videos</label>
+      <input type="checkbox" id="autoUpgrade4K">
+    </div>
+    <div class="row">
+      <label for="autoUpgradeMaxMB">Auto-stream max size (MB)</label>
+      <input type="number" id="autoUpgradeMaxMB" min="10" max="10000" step="10">
+    </div>
+    <div class="row">
+      <label for="preferFastStartDirect">Instant-play fast-start MP4 (auto-buffers seek)</label>
+      <input type="checkbox" id="preferFastStartDirect">
+    </div>
+    <div class="row">
+      <label for="showFilterBar">Show search filter dock</label>
+      <input type="checkbox" id="showFilterBar">
+    </div>
+    <div class="row">
+      <label for="showStatsHud">Show Stats HUD by default</label>
+      <input type="checkbox" id="showStatsHud">
+    </div>
+    <div class="row">
+      <label for="defaultLoop">Loop videos by default</label>
+      <input type="checkbox" id="defaultLoop">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Quick Presets &amp; Hidden Views</div>
+    <div class="grid-links">
+      <button class="jump-btn featured" id="presetFavVideos">Favorited Videos</button>
+      <button class="jump-btn featured" id="presetRecentVideos">Recent Videos</button>
+      <button class="jump-btn" id="presetFavScreenshots">Fav Screenshots</button>
+      <button class="jump-btn" id="presetSlowMo">Slow-Mo Videos</button>
+      <button class="jump-btn" id="viewRecent">Recently Added</button>
+      <button class="jump-btn" id="viewUnsaved">Unsaved Creations</button>
+      <button class="jump-btn" id="viewDocs">Documents</button>
+      <button class="jump-btn" id="viewStorage">Storage Manager</button>
+    </div>
+  </div>
+
+  <div class="status" id="status"></div>
+
+  <script src="protobuf.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
